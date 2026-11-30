@@ -32,6 +32,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Workflow changes are submitted through the browser, not the Actions token.
+          git restore --source=HEAD -- .github/workflows
           git add -A
           git commit -m 'Organize Go SDK into generated implementation and compatible root facade'
           git push origin HEAD:main
