@@ -1,101 +1,44 @@
-# UManaged Agents Go SDK
+# Managed Agents Go SDK
 
-Go 1.23+ typed client for Managed Agents, with pagination, Turn waiting, SSE streaming and chunked uploads.
-
-Repository: `score2021/umanaged-agents-sdk-go`. **The module path stays unchanged:**
-
-```bash
-go get github.com/score2021/umanaged-agents-go@v0.8.0
-```
-
-The published release is v0.8.0. The reorganized layout is on main and has not been tagged as a new release.
-
-## Repository layout
-
-- `compat.go`: backwards-compatible root API.
-- `generated/`: OpenAPI implementation, convenience helpers and their tests.
-- `compatibility_test.go`: external-consumer compatibility regression tests.
-- `examples/quickstart/`: runnable example using the original import path.
-- `scripts/compat/`: reproducible facade generator.
-- `.github/workflows/ci.yml`: test, race, vet and facade consistency checks.
-- `docs/`: original release provenance.
-
-## Usage
-
-Pass the API root URL and your API Key to `NewClient`, or leave them empty to read `MANAGED_AGENTS_API_URL` and `MANAGED_AGENTS_API_KEY` (then the older `MVPP_API_URL` and `MVPP_API_KEY`). There is no built-in address: `NewClient` returns an error when none is set. Use the API root URL without `/v1` or `/console`.
+Generated preview **v1.0.0-alpha.1**. Breaking redesign; no old root model aliases.
+Module: `github.com/score2021/umanaged-agents-sdk-go`.
 
 ```go
 package main
 
 import (
-	"context"
-	"fmt"
-	"log"
-	"time"
-
-	"github.com/score2021/umanaged-agents-go"
+    "context"
+    "fmt"
+    "log"
+    sdk "github.com/score2021/umanaged-agents-sdk-go"
 )
 
 func main() {
-	client, err := umanagedagents.NewClient("", "")
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
-	defer cancel()
-	models, _, err := client.API.ModelsAPI.ListModels(client.Context(ctx)).Execute()
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println("Available models:", len(models.GetData()))
+    client, err := sdk.NewClient("", "") // MANAGED_AGENTS_API_URL / MANAGED_AGENTS_API_KEY
+    if err != nil { log.Fatal(err) }
+    defer client.Close()
+    result, _, err := client.API.ModelsAPI.ListModels(context.Background()).Execute()
+    if err != nil { log.Fatal(err) }
+    fmt.Println(result)
 }
 ```
 
-Use `client.WaitTurn(ctx, sessionID, inputEventID)` to wait for a submitted input, `client.Stream(ctx, sessionID)` to follow live events (open it before sending), and `client.Events(ctx, sessionID, pageSize)` to iterate persisted events. `client.UploadFile(ctx, path)` uploads a file of up to 512 MiB in parts. `EventType`, `EventID` and `EventInputID` read the common fields of any event variant. The Go context controls local waiting.
+Root files provide Client, Turn and lifecycle helpers; **api/** contains all generated resources,
+request/response models and the SSE runtime. Import it as `api "github.com/score2021/umanaged-agents-sdk-go/api"`.
 
-For an API behind a private CA pass `umanagedagents.WithCAFile(path)` to `NewClient`, or set `MANAGED_AGENTS_CA_FILE`. Verification cannot be turned off. `WithTimeout(d)` changes the per-request limit (default 30 s).
+`client.StartTurn(ctx, session, text, idempotencyKey)` returns a Turn. `turn.Wait(ctx)` returns the typed
+Turn status, answer and pending actions. `turn.Confirm`, `turn.SubmitFunctionResult`, `turn.Interrupt`
+require explicit caller intent. A context timeout stops waiting; it never submits an interrupt.
+`client.Stream(ctx, session)` returns Next/Event/Err/Close; the low-level generated StreamEvents operation
+also returns an incremental typed stream. Close streams when no longer needed. Client.Close releases active streams.
 
-## Changes in v0.7.1
+`client.Follow(ctx, session, reconnects)` explicitly combines stream-first subscription and history with
+bounded overlap deduplication; same-ID processed_at updates are delivered. `client.Events(ctx, session)`
+pages history with cursor-loop detection. Malformed events are errors and are not retried.
+`client.UploadFile` sends SHA-256 checked parts; `client.DownloadFile` streams to io.Writer.
+No HTTP request is automatically replayed. Use an idempotency key for supported manual write retries.
+For other lists, generated typed API methods expose the contract's pagination parameters.
 
-- Response models ignore fields they do not know, so a deployment that adds a field to a response no longer breaks this version (v0.7.0 and earlier fail with `json: unknown field`; v0.6.1 already ignores them). Required fields are still required. The variants of the one oneOf without a discriminator (the `tools` items of an Agent request) stay strict, because the client tells them apart that way (#720).
-
-## Changes in v0.7.0
-
-- New operations `ArchiveEnvironment` and `DeleteEnvironment`; `ListEnvironments` accepts `Archived` (`false` default, `true`, `all`) (#716).
-- `Environment` has `available`, `unavailable_reason` (`archived` or `template_retired`) and `archived_at`; creating a Session on an unavailable environment returns 409 `ENVIRONMENT_UNAVAILABLE` (#715). v0.6.0 rejects these fields: upgrade before using a deployment that returns them.
-
-## Changes in v0.6.0
-
-- `ListAgents` accepts `Q` (name or ID contains, case-insensitive) and `Order` (`desc` default, `asc`); `ListSessions` accepts `EnvironmentId`; `ListFiles` accepts `OwnKey` (#658).
-- `Session` has `stop_reason` (why an idle Session stopped), `Environment` has `session_count`, Skill list items have `protection_enabled`, `publication_count` and `updated_at`. v0.5.0 rejects these fields: upgrade before using a deployment that returns them.
-
-## Changes in v0.5.0
-
-- `ListModels` accepts `IncludeUnavailable`; each model has `provider`, `input_modalities`, `output_modalities`, `agent_types`, `tool_call`, `available`, `unavailable_reason` and `pricing` (#646). v0.4.0 rejects these fields: upgrade before using a deployment that returns them.
-
-## Changes in v0.4.0
-
-- New operations: chunked uploads (`UploadsAPI`), `DeleteFile`, `GetFileUsage`, usage statistics (`UsageAPI.GetUsage`, `ExportUsage`), storage binding references and credential update. `File` has `session_id` and `import`.
-- `client.Stream` reads the SSE event stream as it arrives (the generated `StreamEvents` buffers the whole response and is not suitable for live use).
-- `client.UploadFile` and `UploadPart` take the part number as an integer.
-- `NewClient(baseURL, apiKey, opts...)`: `WithCAFile` / `MANAGED_AGENTS_CA_FILE` and `WithTimeout`. Existing two-argument calls are unchanged.
-
-## Changes in v0.3.0
-
-- The Agent fields `delivery` and `required_artifacts` were removed from the API and from the generated models. Files the Agent writes to `/mnt/session/outputs` are collected as Session files after every input; list them with the Files API.
-- `NewClient("", "")` reads `MANAGED_AGENTS_*` first and no longer falls back to a built-in address.
-
-## Upgrading from the gray preview
-
-The generated API changed in `v0.2.0`. Replace `mvpp.New(key, baseURL)` with `umanagedagents.NewClient(baseURL, key)` and migrate calls such as `ListModelsWithResponse` to the generated request builders shown above. Existing gray clients can pin [v0.1.0](https://github.com/score2021/umanaged-agents-go/tree/v0.1.0) while migrating.
-
-## Development
-
-```bash
-go run ./scripts/compat
-go test -race ./...
-go vet ./...
-```
-
-See [PUBLISHING.md](PUBLISHING.md) for regeneration, compatibility limits and release rules. Existing version tags are unchanged.
+Set MANAGED_AGENTS_CA_FILE or WithCAFile for a private CA. TLS verification remains enabled;
+redirects never forward the key. No token-level deltas or automatic tool execution/approval.
+This preview is not tagged for release yet. See AGENTS.md and SOURCE-MANIFEST.json.
