@@ -139,7 +139,7 @@ func (a *SkillsAPIService) CreateSkillExecute(r ApiCreateSkillRequest) (*Respons
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -370,7 +370,7 @@ func (a *SkillsAPIService) CreateSkillVersionExecute(r ApiCreateSkillVersionRequ
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -559,7 +559,7 @@ func (a *SkillsAPIService) DeleteSkillExecute(r ApiDeleteSkillRequest) (*Respons
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -721,7 +721,7 @@ func (a *SkillsAPIService) DownloadSkillVersionExecute(r ApiDownloadSkillVersion
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -879,7 +879,7 @@ func (a *SkillsAPIService) GetSkillExecute(r ApiGetSkillRequest) (*ResponseSkill
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1041,7 +1041,7 @@ func (a *SkillsAPIService) GetSkillVersionExecute(r ApiGetSkillVersionRequest) (
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1215,7 +1215,7 @@ func (a *SkillsAPIService) ImportGithubSkillsExecute(r ApiImportGithubSkillsRequ
 	localVarPostBody = r.requestImportGithubSkillsApi
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1395,7 +1395,7 @@ func (a *SkillsAPIService) ListSkillAgentsExecute(r ApiListSkillAgentsRequest) (
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1575,7 +1575,7 @@ func (a *SkillsAPIService) ListSkillVersionsExecute(r ApiListSkillVersionsReques
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1764,7 +1764,7 @@ func (a *SkillsAPIService) ListSkillsExecute(r ApiListSkillsRequest) (*ResponseS
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1942,7 +1942,7 @@ func (a *SkillsAPIService) RollbackSkillExecute(r ApiRollbackSkillRequest) (*Res
 	localVarPostBody = r.requestRollbackSkillApi
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -2118,7 +2118,7 @@ func (a *SkillsAPIService) ScanGithubSkillsExecute(r ApiScanGithubSkillsRequest)
 	localVarPostBody = r.requestScanGithubSkillsApi
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -2315,7 +2315,7 @@ func (a *SkillsAPIService) UpdateSkillExecute(r ApiUpdateSkillRequest) (*Respons
 	localVarPostBody = r.updateSkillRequest
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {

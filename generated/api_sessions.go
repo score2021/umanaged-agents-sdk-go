@@ -112,7 +112,7 @@ func (a *SessionsAPIService) AddSessionResourceExecute(r ApiAddSessionResourceRe
 	localVarPostBody = r.requestResourceInput
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -307,7 +307,7 @@ func (a *SessionsAPIService) CancelSessionTaskExecute(r ApiCancelSessionTaskRequ
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -503,7 +503,7 @@ func (a *SessionsAPIService) CreateSessionExecute(r ApiCreateSessionRequest) (*R
 	localVarPostBody = r.requestSessionCreate
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -694,7 +694,7 @@ func (a *SessionsAPIService) GetSessionExecute(r ApiGetSessionRequest) (*Respons
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -867,7 +867,7 @@ func (a *SessionsAPIService) GetSessionTaskExecute(r ApiGetSessionTaskRequest) (
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1036,7 +1036,7 @@ func (a *SessionsAPIService) GetSessionUsageExecute(r ApiGetSessionUsageRequest)
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1222,7 +1222,7 @@ func (a *SessionsAPIService) GetTurnExecute(r ApiGetTurnRequest) (*ResponseTurn,
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1454,7 +1454,7 @@ func (a *SessionsAPIService) ListEventsExecute(r ApiListEventsRequest) (*Respons
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1656,7 +1656,7 @@ func (a *SessionsAPIService) ListSessionResourcesExecute(r ApiListSessionResourc
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1856,7 +1856,7 @@ func (a *SessionsAPIService) ListSessionTasksExecute(r ApiListSessionTasksReques
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -2085,7 +2085,7 @@ func (a *SessionsAPIService) ListSessionsExecute(r ApiListSessionsRequest) (*Res
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -2263,7 +2263,7 @@ func (a *SessionsAPIService) SendEventExecute(r ApiSendEventRequest) (*ResponseE
 	localVarPostBody = r.requestEventSubmit
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -2465,7 +2465,7 @@ func (a *SessionsAPIService) SessionObservabilityExecute(r ApiSessionObservabili
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -2623,7 +2623,7 @@ func (a *SessionsAPIService) SessionTraceLinksExecute(r ApiSessionTraceLinksRequ
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -2790,7 +2790,7 @@ func (a *SessionsAPIService) StreamEventsExecute(r ApiStreamEventsRequest) (stri
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {

@@ -1,10 +1,26 @@
 # UManaged Agents Go SDK
 
-`v0.7.1` uses OpenAPI Generator CLI 7.27.0 and requires Go 1.23+. The module path is unchanged.
+Go 1.23+ typed client for Managed Agents, with pagination, Turn waiting, SSE streaming and chunked uploads.
+
+Repository: `score2021/umanaged-agents-sdk-go`. **The module path stays unchanged:**
 
 ```bash
-go get github.com/score2021/umanaged-agents-go@v0.7.1
+go get github.com/score2021/umanaged-agents-go@v0.8.0
 ```
+
+The published release is v0.8.0. The reorganized layout is on main and has not been tagged as a new release.
+
+## Repository layout
+
+- `compat.go`: backwards-compatible root API.
+- `generated/`: OpenAPI implementation, convenience helpers and their tests.
+- `compatibility_test.go`: external-consumer compatibility regression tests.
+- `examples/quickstart/`: runnable example using the original import path.
+- `scripts/compat/`: reproducible facade generator.
+- `.github/workflows/ci.yml`: test, race, vet and facade consistency checks.
+- `docs/`: original release provenance.
+
+## Usage
 
 Pass the API root URL and your API Key to `NewClient`, or leave them empty to read `MANAGED_AGENTS_API_URL` and `MANAGED_AGENTS_API_KEY` (then the older `MVPP_API_URL` and `MVPP_API_KEY`). There is no built-in address: `NewClient` returns an error when none is set. Use the API root URL without `/v1` or `/console`.
 
@@ -73,3 +89,13 @@ For an API behind a private CA pass `umanagedagents.WithCAFile(path)` to `NewCli
 ## Upgrading from the gray preview
 
 The generated API changed in `v0.2.0`. Replace `mvpp.New(key, baseURL)` with `umanagedagents.NewClient(baseURL, key)` and migrate calls such as `ListModelsWithResponse` to the generated request builders shown above. Existing gray clients can pin [v0.1.0](https://github.com/score2021/umanaged-agents-go/tree/v0.1.0) while migrating.
+
+## Development
+
+```bash
+go run ./scripts/compat
+go test -race ./...
+go vet ./...
+```
+
+See [PUBLISHING.md](PUBLISHING.md) for regeneration, compatibility limits and release rules. Existing version tags are unchanged.

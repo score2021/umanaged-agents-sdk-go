@@ -92,7 +92,7 @@ func (a *FilesAPIService) DeleteFileExecute(r ApiDeleteFileRequest) (*ResponseFi
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -250,7 +250,7 @@ func (a *FilesAPIService) DownloadFileExecute(r ApiDownloadFileRequest) (*os.Fil
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -441,7 +441,7 @@ func (a *FilesAPIService) GetFileExecute(r ApiGetFileRequest) (*ResponseFile, *h
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -606,7 +606,7 @@ func (a *FilesAPIService) GetFileUsageExecute(r ApiGetFileUsageRequest) (*Respon
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -769,7 +769,7 @@ func (a *FilesAPIService) ImportFileExecute(r ApiImportFileRequest) (*ResponseFi
 	localVarPostBody = r.requestFileImport
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1033,7 +1033,7 @@ func (a *FilesAPIService) ListFilesExecute(r ApiListFilesRequest) (*ResponseFile
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1191,7 +1191,7 @@ func (a *FilesAPIService) RetryFileExportExecute(r ApiRetryFileExportRequest) (*
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -1399,7 +1399,7 @@ func (a *FilesAPIService) UploadFileExecute(r ApiUploadFileRequest) (*ResponseFi
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {

@@ -19,67 +19,54 @@ import (
 )
 
 
-// ModelsAPIService ModelsAPI service
-type ModelsAPIService service
+// McpPresetsAPIService McpPresetsAPI service
+type McpPresetsAPIService service
 
-type ApiListModelsRequest struct {
+type ApiListMcpPresetsRequest struct {
 	ctx context.Context
-	ApiService *ModelsAPIService
-	includeUnavailable *string
+	ApiService *McpPresetsAPIService
 }
 
-func (r ApiListModelsRequest) IncludeUnavailable(includeUnavailable string) ApiListModelsRequest {
-	r.includeUnavailable = &includeUnavailable
-	return r
-}
-
-func (r ApiListModelsRequest) Execute() (*ResponseModelList, *http.Response, error) {
-	return r.ApiService.ListModelsExecute(r)
+func (r ApiListMcpPresetsRequest) Execute() (*ResponseMcpPresetList, *http.Response, error) {
+	return r.ApiService.ListMcpPresetsExecute(r)
 }
 
 /*
-ListModels 查询模型列表
+ListMcpPresets 查询 MCP 连接模板
 
-GET /v1/models：列出可用的模型，取得创建 Agent 时使用的模型 ID。
+GET /v1/mcp_presets：列出常用 MCP 服务的连接模板。
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListModelsRequest
+ @return ApiListMcpPresetsRequest
 */
-func (a *ModelsAPIService) ListModels(ctx context.Context) ApiListModelsRequest {
-	return ApiListModelsRequest{
+func (a *McpPresetsAPIService) ListMcpPresets(ctx context.Context) ApiListMcpPresetsRequest {
+	return ApiListMcpPresetsRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ResponseModelList
-func (a *ModelsAPIService) ListModelsExecute(r ApiListModelsRequest) (*ResponseModelList, *http.Response, error) {
+//  @return ResponseMcpPresetList
+func (a *McpPresetsAPIService) ListMcpPresetsExecute(r ApiListMcpPresetsRequest) (*ResponseMcpPresetList, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseModelList
+		localVarReturnValue  *ResponseMcpPresetList
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ModelsAPIService.ListModels")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "McpPresetsAPIService.ListMcpPresets")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/v1/models"
+	localVarPath := localBasePath + "/v1/mcp_presets"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	if r.includeUnavailable != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include_unavailable", r.includeUnavailable, "form", "")
-	} else {
-		var defaultValue string = "false"
-		parameterAddToHeaderOrQuery(localVarQueryParams, "include_unavailable", defaultValue, "form", "")
-		r.includeUnavailable = &defaultValue
-	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -99,7 +86,7 @@ func (a *ModelsAPIService) ListModelsExecute(r ApiListModelsRequest) (*ResponseM
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -132,17 +119,6 @@ func (a *ModelsAPIService) ListModelsExecute(r ApiListModelsRequest) (*ResponseM
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v Error
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v Error

@@ -19,49 +19,49 @@ import (
 )
 
 
-// McpPresetsAPIService McpPresetsAPI service
-type McpPresetsAPIService service
+// McpServersAPIService McpServersAPI service
+type McpServersAPIService service
 
-type ApiListMcpPresetsRequest struct {
+type ApiListMcpServersRequest struct {
 	ctx context.Context
-	ApiService *McpPresetsAPIService
+	ApiService *McpServersAPIService
 }
 
-func (r ApiListMcpPresetsRequest) Execute() (*ResponseMcpPresetList, *http.Response, error) {
-	return r.ApiService.ListMcpPresetsExecute(r)
+func (r ApiListMcpServersRequest) Execute() (*ResponseMcpServerList, *http.Response, error) {
+	return r.ApiService.ListMcpServersExecute(r)
 }
 
 /*
-ListMcpPresets 查询 MCP 连接模板
+ListMcpServers 查询 MCP 服务目录
 
-GET /v1/mcp_presets：列出常用 MCP 服务的连接模板。
+GET /v1/mcp_servers：列出本项目可引用的 MCP 服务。
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListMcpPresetsRequest
+ @return ApiListMcpServersRequest
 */
-func (a *McpPresetsAPIService) ListMcpPresets(ctx context.Context) ApiListMcpPresetsRequest {
-	return ApiListMcpPresetsRequest{
+func (a *McpServersAPIService) ListMcpServers(ctx context.Context) ApiListMcpServersRequest {
+	return ApiListMcpServersRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ResponseMcpPresetList
-func (a *McpPresetsAPIService) ListMcpPresetsExecute(r ApiListMcpPresetsRequest) (*ResponseMcpPresetList, *http.Response, error) {
+//  @return ResponseMcpServerList
+func (a *McpServersAPIService) ListMcpServersExecute(r ApiListMcpServersRequest) (*ResponseMcpServerList, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseMcpPresetList
+		localVarReturnValue  *ResponseMcpServerList
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "McpPresetsAPIService.ListMcpPresets")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "McpServersAPIService.ListMcpServers")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/v1/mcp_presets"
+	localVarPath := localBasePath + "/v1/mcp_servers"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -86,7 +86,7 @@ func (a *McpPresetsAPIService) ListMcpPresetsExecute(r ApiListMcpPresetsRequest)
 	}
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {

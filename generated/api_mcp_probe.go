@@ -19,56 +19,65 @@ import (
 )
 
 
-// McpServersAPIService McpServersAPI service
-type McpServersAPIService service
+// McpProbeAPIService McpProbeAPI service
+type McpProbeAPIService service
 
-type ApiListMcpServersRequest struct {
+type ApiProbeMcpRequest struct {
 	ctx context.Context
-	ApiService *McpServersAPIService
+	ApiService *McpProbeAPIService
+	requestMcpUserProbe *RequestMcpUserProbe
 }
 
-func (r ApiListMcpServersRequest) Execute() (*ResponseMcpServerList, *http.Response, error) {
-	return r.ApiService.ListMcpServersExecute(r)
+func (r ApiProbeMcpRequest) RequestMcpUserProbe(requestMcpUserProbe RequestMcpUserProbe) ApiProbeMcpRequest {
+	r.requestMcpUserProbe = &requestMcpUserProbe
+	return r
+}
+
+func (r ApiProbeMcpRequest) Execute() (*ResponseMcpProbe, *http.Response, error) {
+	return r.ApiService.ProbeMcpExecute(r)
 }
 
 /*
-ListMcpServers 查询 MCP 服务目录
+ProbeMcp 探测 MCP 服务
 
-GET /v1/mcp_servers：列出本项目可引用的 MCP 服务。
+POST /v1/mcp_probe：连接候选 MCP 服务并列出工具。
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListMcpServersRequest
+ @return ApiProbeMcpRequest
 */
-func (a *McpServersAPIService) ListMcpServers(ctx context.Context) ApiListMcpServersRequest {
-	return ApiListMcpServersRequest{
+func (a *McpProbeAPIService) ProbeMcp(ctx context.Context) ApiProbeMcpRequest {
+	return ApiProbeMcpRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ResponseMcpServerList
-func (a *McpServersAPIService) ListMcpServersExecute(r ApiListMcpServersRequest) (*ResponseMcpServerList, *http.Response, error) {
+//  @return ResponseMcpProbe
+func (a *McpProbeAPIService) ProbeMcpExecute(r ApiProbeMcpRequest) (*ResponseMcpProbe, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
+		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseMcpServerList
+		localVarReturnValue  *ResponseMcpProbe
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "McpServersAPIService.ListMcpServers")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "McpProbeAPIService.ProbeMcp")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/v1/mcp_servers"
+	localVarPath := localBasePath + "/v1/mcp_probe"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.requestMcpUserProbe == nil {
+		return localVarReturnValue, nil, reportError("requestMcpUserProbe is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -84,9 +93,11 @@ func (a *McpServersAPIService) ListMcpServersExecute(r ApiListMcpServersRequest)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.requestMcpUserProbe
 	if r.ctx != nil {
 		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+		if auth, ok := r.ctx.Value(legacyContextKey("ContextAPIKeys")).(map[string]APIKey); ok {
 			if apiKey, ok := auth["ApiKey"]; ok {
 				var key string
 				if apiKey.Prefix != "" {
@@ -120,6 +131,17 @@ func (a *McpServersAPIService) ListMcpServersExecute(r ApiListMcpServersRequest)
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -132,6 +154,17 @@ func (a *McpServersAPIService) ListMcpServersExecute(r ApiListMcpServersRequest)
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

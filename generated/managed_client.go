@@ -66,7 +66,7 @@ func env(name string) string {
 
 // Context authenticates generated requests without modifying the caller's context.
 func (c *Client) Context(ctx context.Context) context.Context {
-	return context.WithValue(ctx, ContextAPIKeys, map[string]APIKey{"ApiKey": {Key: c.key}})
+	return context.WithValue(ctx, legacyContextKey("ContextAPIKeys"), map[string]APIKey{"ApiKey": {Key: c.key}})
 }
 
 // WaitTurn polls the accepted input until it is no longer running or the caller's context ends.

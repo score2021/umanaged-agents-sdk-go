@@ -146,7 +146,7 @@ func (c *Configuration) ServerURL(index int, variables map[string]string) (strin
 }
 
 func getServerIndex(ctx context.Context) (int, error) {
-	si := ctx.Value(ContextServerIndex)
+	si := ctx.Value(legacyContextKey("ContextServerIndex"))
 	if si != nil {
 		if index, ok := si.(int); ok {
 			return index, nil
@@ -157,7 +157,7 @@ func getServerIndex(ctx context.Context) (int, error) {
 }
 
 func getServerOperationIndex(ctx context.Context, endpoint string) (int, error) {
-	osi := ctx.Value(ContextOperationServerIndices)
+	osi := ctx.Value(legacyContextKey("ContextOperationServerIndices"))
 	if osi != nil {
 		if operationIndices, ok := osi.(map[string]int); !ok {
 			return 0, reportError("Invalid type %T should be map[string]int", osi)
@@ -172,7 +172,7 @@ func getServerOperationIndex(ctx context.Context, endpoint string) (int, error) 
 }
 
 func getServerVariables(ctx context.Context) (map[string]string, error) {
-	sv := ctx.Value(ContextServerVariables)
+	sv := ctx.Value(legacyContextKey("ContextServerVariables"))
 	if sv != nil {
 		if variables, ok := sv.(map[string]string); ok {
 			return variables, nil
@@ -183,7 +183,7 @@ func getServerVariables(ctx context.Context) (map[string]string, error) {
 }
 
 func getServerOperationVariables(ctx context.Context, endpoint string) (map[string]string, error) {
-	osv := ctx.Value(ContextOperationServerVariables)
+	osv := ctx.Value(legacyContextKey("ContextOperationServerVariables"))
 	if osv != nil {
 		if operationVariables, ok := osv.(map[string]map[string]string); !ok {
 			return nil, reportError("ctx value of ContextOperationServerVariables has invalid type %T should be map[string]map[string]string", osv)
