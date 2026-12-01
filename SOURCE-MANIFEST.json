@@ -468,7 +468,7 @@
     "sdk/codegen/v2/go.yaml": "559c341de36c669526e15347df87f5caab728626de6f4281cbc7bff9b7821903",
     "sdk/codegen/v2/java/com/ucloud/sdk/GoSDK.java": "181b282174040cdc1ff90934a1a6b76502bdcc0dbe18f99486bfbd3e5fd27da0",
     "sdk/codegen/v2/java/com/ucloud/sdk/Metadata.java": "965aaee79e15e939115254ef7a299c2aa01aebdceaa335029648c5a8b6a2ad04",
-    "sdk/codegen/v2/java/com/ucloud/sdk/PythonSDK.java": "6ba22606edf2d62473976ca26ea5129ab97ab1ad4dfa7ce2300517d35036f3fe",
+    "sdk/codegen/v2/java/com/ucloud/sdk/PythonSDK.java": "d3621ae423ef953c355a235c69d7547a7fe8d1e1751c47794341bd15e8fbbaf7",
     "sdk/codegen/v2/python.yaml": "0ac05fdf8a24197fce120cebf674df10211a9841a00a96b5ab6598042618c11f",
     "sdk/codegen/v2/templates/go/README.mustache": "e0aa7738c50e38714ee5328cf5e69e85105ec2e54379785c5be79b7afaec9560",
     "sdk/codegen/v2/templates/go/api.mustache": "35435638f8db61a8999fa33552779514e02c64fe757af857d0876dd24c263c14",
@@ -497,14 +497,14 @@
     "sdk/codegen/v2/templates/python/sdk_client.mustache": "951e5dba6756df9e39995bbc4bf0270dae44ca780727c2e529fc832f0e0880bc",
     "sdk/codegen/v2/templates/python/sdk_lifecycle.mustache": "1362740fb9ddcf0b1cda49bd7162568cb16c05b97e4a1f14e1f56e674f290f26",
     "sdk/codegen/v2/templates/python/sdk_operations.mustache": "e93ac7f79bca2b7b5ddc5d7bcd5b10714ede58bf0ec80b772606828fe8690753",
-    "sdk/codegen/v2/templates/python/sdk_publish.mustache": "0eea3c3f38103b84ef7d18a7db78475c7b7c613219a4c94687ec1db8962d38f4",
+    "sdk/codegen/v2/templates/python/sdk_publish.mustache": "63587d15150fc061a7dc4b9e4131e42b107848792bcf81a2fa5e9ca3a730d46f",
     "sdk/codegen/v2/templates/python/sdk_pyproject.mustache": "ed95e45a7a023e8594f6804388389f150a56142c2349af67eee34779a5a47df4",
-    "sdk/codegen/v2/templates/python/test_protocol.mustache": "d8a25ae92d71d1c242ed6c178cd5c152cbc1ba3b88270c8635569f957fbec92c",
+    "sdk/codegen/v2/templates/python/test_protocol.mustache": "e434c44ac033c6b0af0f8e3a041f1e5fbac4259a2b755731735b9dd455f612e4",
     "sdk/codegen/v2/templates/python/test_stream.mustache": "5671c8fe55b0abe475fda744029e41a046b1ca5a23ebc9c1946d5b9f5d13b0d3",
     "sdk/openapi.json": "d61d2a395dfdd6596676c444aea4a79972f3a11832fd13abeba263603e8bb9b1",
-    "sdk/python/pyproject.toml": "29afcbe7deb8b2d488340e28d5784013f8c4ef32efce8a745209b903619d15fd"
+    "sdk/python/pyproject.toml": "fbdfa1e57e05b77f6edcdfb65124bf843cafe4c256a4ce1cb51b8c135d0888d3"
   },
   "language": "go",
-  "sourceCommit": "7c168e6b2b118c24fd6cfa5ebe5207af07daed6e",
+  "sourceCommit": "1876e720a6af46b4cd2953257f982e88a3ae7a4a",
   "sourceRepository": "modelverse2/amanager"
 }
